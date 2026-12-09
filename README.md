@@ -1,4 +1,4 @@
-# 媒體指紋封鎖器 Media Fingerprint Blocker
+# 媒體指紋封鎖器 Media Hash Blocker
 
 > **測試版（0.x）**：功能可用，但仍在實測階段，可能有未發現的問題。歡迎到 [Issues](https://github.com/jmsch23280866/media-hash-blocker/issues) 回報。
 
