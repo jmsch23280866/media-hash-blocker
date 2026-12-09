@@ -1,0 +1,26 @@
+{
+  "manifest_version": 2,
+  "name": "媒體指紋封鎖器",
+  "version": "1.1.0",
+  "description": "依 SHA-256 校驗值封鎖網頁中的圖片與 GIF",
+  "icons": { "48": "icon.png", "96": "icon.png" },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "media-hash-blocker@local.example",
+      "strict_min_version": "115.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "permissions": ["webRequest", "webRequestBlocking", "storage", "menus", "notifications", "<all_urls>"],
+  "background": { "scripts": ["shared.js", "background.js"] },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["shared.js", "content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "browser_action": { "default_title": "開啟封鎖清單設定", "default_icon": "icon.png" }
+}

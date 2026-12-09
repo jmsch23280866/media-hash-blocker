@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>媒體指紋封鎖器</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <h1>媒體指紋封鎖器</h1>
+
+  <section>
+    <h2>設定</h2>
+    <label class="row"><input type="checkbox" id="enabled"> 啟用封鎖功能</label>
+    <label class="row"><input type="checkbox" id="scanXhr"> 檢查 fetch／XHR 載入的圖片資料（漫畫站常用）</label>
+    <label class="row"><input type="checkbox" id="recordRecent"> 記錄最近載入的圖片（只存在記憶體，瀏覽器關閉即清除）</label>
+    <div class="row sub">只記錄大於 <input type="number" id="minRecordKB" min="0" max="10000" step="1"> KB 的圖片</div>
+    <label class="row"><input type="checkbox" id="contextMenu"> 圖片右鍵選單加入「封鎖此圖片」</label>
+    <label class="row"><input type="checkbox" id="hideElements"> 封鎖時一併處理頁面上對應的元素（容器）</label>
+    <div class="row sub">
+      <label>處理方式
+        <select id="hideMode">
+          <option value="hide">隱藏（display:none，較不易影響網站腳本）</option>
+          <option value="remove">從頁面移除</option>
+        </select>
+      </label>
+      <label>容器選擇器
+        <input type="text" id="containerSelector" placeholder="進階，選填，例如 .page-wrapper">
+      </label>
+    </div>
+    <p class="hint">未填選擇器時，會往上找最多 3 層「只包著這張圖」的外層元素。若誤處理了整個閱讀區，請填入選擇器。處理頁面元素的設定，需重新整理已開啟的頁面才會套用。</p>
+  </section>
+
+  <section>
+    <h2>最近載入的圖片（<span id="recentCount">0</span>／30）</h2>
+    <div class="toolbar">
+      <button id="clearRecent" type="button">清空</button>
+      <span class="hint">相同內容只顯示一筆。紅框代表已被攔截。</span>
+    </div>
+    <div id="recent" class="grid"></div>
+    <p id="recentEmpty" class="hint" hidden>目前沒有紀錄。瀏覽網頁後，這裡會出現載入過的圖片。</p>
+  </section>
+
+  <section>
+    <h2>以網址新增</h2>
+    <form id="form">
+      <input id="url" type="text" placeholder="貼上圖片或 GIF 網址" required>
+      <input id="label" type="text" placeholder="備註（選填）">
+      <button id="add">加入封鎖</button>
+    </form>
+    <p id="status" role="status"></p>
+    <p class="hint">若網址指向已被封鎖的圖片，下載到的會是佔位圖，不會加入清單。請改用上方「最近載入的圖片」。</p>
+  </section>
+
+  <section>
+    <h2>封鎖清單（<span id="count">0</span>）</h2>
+    <table>
+      <thead><tr><th>啟用</th><th>項目</th><th>格式／大小</th><th></th></tr></thead>
+      <tbody id="list"></tbody>
+    </table>
+  </section>
+
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
