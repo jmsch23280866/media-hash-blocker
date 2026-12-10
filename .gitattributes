@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Keep script line endings correct on every platform
+*.sh  text eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
