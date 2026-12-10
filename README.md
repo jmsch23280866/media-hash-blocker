@@ -123,9 +123,14 @@ Firefox 擴充功能：依圖片**實際內容的 SHA-256 校驗值**封鎖圖�
 
 **打包**
 
-```sh
-zip -r media-hash-blocker.xpi manifest.json shared.js background.js content.js options.html options.css options.js icon.png
-```
+專案根目錄附有一鍵打包腳本，產生的檔案放在 `dist/media-hash-blocker-<版本>.xpi`（版本取自 `manifest.json`）：
+
+| 系統 | 做法 |
+|---|---|
+| Linux／macOS | 執行 `./build.sh`（需要 `zip` 或 `python3`） |
+| Windows | 在檔案總管雙擊 `build.bat`，或在終端機執行 `build.bat nopause` |
+
+新增程式檔案時，記得同步修改 `build.sh` 與 `build.ps1` 開頭的檔案清單。
 
 ## 授權
 
