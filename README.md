@@ -139,4 +139,3 @@ Firefox 擴充功能：依圖片**實際內容的 SHA-256 校驗值**封鎖圖�
 ## 聯絡
 
 - 問題與建議：[GitHub Issues](https://github.com/jmsch23280866/media-hash-blocker/issues)
-- Email：jmsch23280866+mediahashblocker@gmail.com
