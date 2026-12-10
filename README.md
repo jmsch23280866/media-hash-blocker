@@ -131,11 +131,3 @@ Firefox 擴充功能：依圖片**實際內容的 SHA-256 校驗值**封鎖圖�
 | Windows | 在檔案總管雙擊 `build.bat`，或在終端機執行 `build.bat nopause` |
 
 新增程式檔案時，記得同步修改 `build.sh` 與 `build.ps1` 開頭的檔案清單。
-
-## 授權
-
-[Mozilla Public License 2.0](LICENSE)
-
-## 聯絡
-
-- 問題與建議：[GitHub Issues](https://github.com/jmsch23280866/media-hash-blocker/issues)
